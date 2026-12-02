@@ -1,0 +1,634 @@
+/**
+ * Mega Menu Navigation Styles
+ */
+
+@use '../mixins/header-typography' as type;
+
+.pes-mega-menu {
+	position: absolute;
+	top: 100%;
+	left: 0;
+	right: 0;
+	background: var(--pes-surface);
+	z-index: 100;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.2s ease;
+	display: none;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+	@include type.desktop-up {
+		display: block;
+	}
+
+	&.is-active {
+		opacity: 1;
+		pointer-events: auto;
+	}
+}
+
+// Style for the active trigger link in the masthead
+.pes-mega-menu-trigger[aria-expanded='true'] {
+	background-color: transparent;
+	border-bottom: 0;
+	color: var(--pes-text);
+	font-weight: 600;
+}
+
+.masthead__list:has(.pes-mega-menu-trigger[aria-expanded='true']) .pes-mega-menu-trigger {
+	color: #808080;
+}
+
+.masthead__list:has(.pes-mega-menu-trigger[aria-expanded='true']) .pes-mega-menu-trigger[aria-expanded='true'] {
+	color: var(--pes-text);
+}
+
+.pes-mega-menu__trigger-list {
+	display: none;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+
+	@include type.desktop-up {
+		display: flex;
+	}
+}
+
+.pes-mega-menu__trigger-item {
+	flex: 1;
+}
+
+.pes-mega-menu__trigger {
+	display: block;
+	width: 100%;
+	padding: 16px;
+	background: transparent;
+	border: none;
+	cursor: pointer;
+	font-size: 14px;
+	font-weight: 600;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	color: inherit;
+	transition: background-color 0.15s ease;
+
+	&:hover {
+		background-color: rgba(0, 0, 0, 0.03);
+	}
+
+	&[aria-expanded='true'] {
+		background-color: rgba(0, 0, 0, 0.06);
+	}
+}
+
+.pes-mega-menu__panel-container {
+	position: relative;
+	display: none;
+	border-top: none;
+	background: var(--pes-surface);
+
+	@include type.desktop-up {
+		display: block;
+	}
+}
+
+.pes-mega-menu__panel {
+	display: none;
+	padding: 40px 32px;
+	animation: fadeIn 0.2s ease;
+	max-width: 1200px;
+	margin: 0 auto;
+
+	&.is-active {
+		display: block;
+	}
+
+	@include type.desktop-up {
+		min-height: 300px;
+	}
+}
+
+// Open desktop panels escape the 1440px page width; two-class specificity beats each --modifier max-width.
+.pes-mega-menu .pes-mega-menu__panel {
+	@include type.desktop-up {
+		max-width: none;
+	}
+}
+
+.pes-mega-menu__panel--events {
+	box-sizing: border-box;
+	width: 100%;
+	padding: 40px;
+	max-width: 1440px;
+	min-height: 405px;
+	background-color: var(--pes-surface);
+}
+
+.pes-mega-menu:has(.pes-mega-menu__panel--events.is-active) {
+	.pes-mega-menu__panel-container {
+		z-index: 1;
+	}
+
+	.pes-mega-menu__scrim {
+		z-index: 0;
+	}
+}
+
+@keyframes fadeIn {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+.pes-mega-menu__cta {
+	// line height drives the arrow offset below; footers override it
+	--cta-lh: 1.2;
+	align-self: flex-start;
+	display: inline-flex;
+	// arrow sits on the last line when the label wraps
+	align-items: flex-end;
+	gap: 10px;
+	padding: 0;
+	font-family: var(--pes-font-sans);
+	font-size: 14px;
+	font-weight: 600;
+	letter-spacing: 0.05em;
+	line-height: var(--cta-lh);
+	text-transform: uppercase;
+	color: var(--pes-text);
+	text-decoration: none;
+	border-bottom: 1px solid currentColor;
+	margin-top: 0;
+
+	.pes-mega-menu__cta-arrow {
+		width: 6px;
+		height: 14px;
+		max-width: none;
+		flex: 0 0 6px;
+		// centers the arrow within the last line box
+		margin-bottom: calc((var(--cta-lh) * 1em - 14px) / 2);
+		transform: translateY(-2px);
+	}
+
+}
+
+.pes-mega-menu__scrim {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 100vh;
+	background-color: rgba(41, 38, 36, 0.8);
+	backdrop-filter: blur(12px);
+	-webkit-backdrop-filter: blur(12px);
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.2s ease;
+	z-index: 99;
+	display: none;
+
+	@include type.desktop-up {
+		display: block;
+	}
+
+	&.is-visible {
+		opacity: 1;
+	}
+}
+
+.pes-mega-menu__events-section {
+	display: grid;
+	gap: 40px;
+	// stretch so every child section matches the tallest one, letting dividers fill the row
+	align-items: stretch;
+	padding: 0;
+
+	&--default {
+		grid-template-columns: minmax(0, 300px) minmax(0, 385px) minmax(0, max-content);
+
+		.pes-mega-menu__events-group--results {
+			grid-column: 1;
+			grid-row: 1;
+		}
+
+		.pes-mega-menu__events-group--coverage {
+			grid-column: 2;
+			grid-row: 1;
+		}
+
+		.pes-mega-menu__events-group--performances {
+			grid-column: 3;
+			grid-row: 1;
+		}
+	}
+
+	&--live {
+		max-width: 1360px;
+		grid-template-columns: minmax(0, 194fr) minmax(0, 385fr) minmax(0, 300px) minmax(0, 465fr);
+	}
+
+	&--live-2 {
+		grid-template-columns: minmax(0, 427fr) minmax(0, 385fr) minmax(0, 196fr) minmax(0, 232fr);
+	}
+}
+
+.pes-mega-menu__events-group {
+	display: flex;
+	flex-direction: column;
+	gap: 30px;
+	min-width: 0;
+}
+
+.pes-mega-menu__events-group-title {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	margin: 0;
+	font-family: var(--pes-font-sans);
+	font-size: 20px;
+	font-weight: 500;
+	letter-spacing: -0.025em;
+	line-height: 1.2;
+	color: var(--pes-text);
+
+	a,
+	a:visited,
+	a:hover,
+	a:focus,
+	a:active {
+		color: inherit;
+		font: inherit;
+		letter-spacing: inherit;
+		text-decoration: none;
+	}
+}
+
+.pes-mega-menu__events-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+	font-family: var(--pes-font-sans);
+	font-size: 14px;
+	font-weight: 400;
+	line-height: 1.6;
+	color: var(--pes-text);
+
+	li {
+		display: flex;
+		align-items: flex-start;
+		gap: 20px;
+
+		a {
+			font: inherit;
+			color: inherit;
+			text-decoration: none;
+		}
+
+		span {
+			font: inherit;
+			color: inherit;
+		}
+	}
+}
+
+.pes-mega-menu__coverage-thumbnail {
+	order: -1;
+	width: 90px;
+	height: 60px;
+	flex-shrink: 0;
+	overflow: hidden;
+	border-radius: 0;
+
+	img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+}
+
+// Live events: Featured cards for "Happening Now" section
+.pes-mega-menu__live-events {
+	display: flex;
+	flex-direction: row;
+	gap: 39px;
+	margin: 0;
+}
+
+.pes-mega-menu__live-event-card {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	// shrinks proportionally so 2 cards keep fitting the Happening Now column
+	flex: 1 1 0;
+	min-width: 0;
+	border: 0;
+	border-radius: 0;
+	overflow: visible;
+}
+
+.pes-mega-menu__live-event-image {
+	width: 100%;
+	aspect-ratio: 194 / 127;
+	overflow: hidden;
+	background-color: var(--pes-image-placeholder);
+
+	img {
+		color: transparent;
+		font-size: 0;
+	}
+
+	a {
+		display: block;
+		width: 100%;
+		height: 100%;
+		color: inherit;
+		text-decoration: none;
+	}
+
+	img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	&--placeholder {
+		background-color: #d6d6d6;
+	}
+}
+
+.pes-mega-menu__live-indicator {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 12px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: #ff6600;
+}
+
+.pes-mega-menu__live-dot {
+	display: inline-block;
+	width: 10px;
+	height: 10px;
+	flex: 0 0 10px;
+	background-color: var(--pes-event-accent);
+	border-radius: 50%;
+	animation: pulse 1.5s ease-in-out infinite;
+
+	@keyframes pulse {
+		0%, 100% {
+			opacity: 1;
+		}
+		50% {
+			opacity: 0.6;
+		}
+	}
+}
+
+.pes-mega-menu__live-event-title {
+	padding: 0;
+	font-family: var(--pes-font-sans);
+	font-size: 14px;
+	font-weight: 400;
+	line-height: 1.6;
+	color: var(--pes-text);
+
+	a {
+		color: inherit;
+		text-decoration: none;
+	}
+}
+
+.pes-mega-menu__live-event-title-text {
+	color: inherit;
+}
+
+.pes-mega-menu__events-section--default {
+	.pes-mega-menu__events-group--coverage,
+	.pes-mega-menu__events-group--performances {
+		position: relative;
+		box-sizing: border-box;
+		padding-left: 40px;
+
+		&::before {
+			position: absolute;
+			top: 0;
+			bottom: 0;
+			left: 0;
+			width: 1px;
+			height: auto;
+			background-color: #d6d6d6;
+			content: '';
+		}
+	}
+
+	.pes-mega-menu__events-group--coverage .pes-mega-menu__events-list li {
+		> a,
+		> span {
+			// flexible instead of fixed per-item widths so titles can use the available column width
+			flex: 1 1 auto;
+			min-width: 0;
+		}
+	}
+}
+
+.pes-mega-menu__events-section--live {
+	min-height: 283px;
+
+	.pes-mega-menu__events-group--coverage,
+	.pes-mega-menu__events-group--results,
+	.pes-mega-menu__events-group--performances {
+		position: relative;
+		box-sizing: border-box;
+		padding-left: 40px;
+
+		&::before {
+			position: absolute;
+			top: 0;
+			bottom: 0;
+			left: 0;
+			width: 1px;
+			height: auto;
+			background-color: #d6d6d6;
+			content: '';
+		}
+	}
+
+	.pes-mega-menu__events-group--coverage .pes-mega-menu__coverage-thumbnail {
+		display: none;
+	}
+}
+
+// Clamp long result titles instead of letting them wrap into tall rows
+.pes-mega-menu__events-group--results .pes-mega-menu__events-list li > a,
+.pes-mega-menu__events-group--results .pes-mega-menu__events-list li > span {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	line-clamp: 2;
+	overflow: hidden;
+}
+
+.pes-mega-menu__panel--events:has(.pes-mega-menu__events-section--live) {
+	min-height: 363px;
+}
+
+.pes-mega-menu__panel--editorial {
+	@include type.desktop-up {
+		box-sizing: border-box;
+		width: 100%;
+		padding: 40px;
+		max-width: 1440px;
+		min-height: 349px;
+		background-color: var(--pes-surface);
+	}
+}
+
+.pes-mega-menu:has(.pes-mega-menu__panel--editorial.is-active) {
+	.pes-mega-menu__panel-container {
+		z-index: 1;
+	}
+
+	.pes-mega-menu__scrim {
+		z-index: 0;
+		background-color: rgba(41, 38, 36, 0.8);
+	}
+}
+
+.pes-mega-menu__editorial-section {
+	@include type.desktop-up {
+		display: flex;
+		flex-direction: column;
+		gap: 30px;
+		padding: 0;
+	}
+}
+
+.pes-mega-menu__editorial-grid {
+	@include type.desktop-up {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		column-gap: 40px;
+		row-gap: 20px;
+		margin: 0;
+		grid-auto-flow: column;
+		grid-template-rows: repeat(3, 60px);
+	}
+}
+
+.pes-mega-menu__editorial-card {
+	@include type.desktop-up {
+		display: flex;
+		flex-direction: row;
+		gap: 20px;
+		align-items: flex-start;
+		min-width: 0;
+	}
+
+	&:is(a) {
+		color: inherit;
+		text-decoration: none;
+	}
+}
+
+.pes-mega-menu__editorial-image {
+	@include type.desktop-up {
+		flex: 0 0 90px;
+		width: 90px;
+		height: 60px;
+		overflow: hidden;
+		background-color: #d6d6d6;
+		margin: 0;
+		border-radius: 0;
+	}
+
+	img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		color: transparent;
+		font-size: 0;
+	}
+
+	&--placeholder {
+		background-color: #d6d6d6;
+	}
+}
+
+.pes-mega-menu__editorial-card-content {
+	@include type.desktop-up {
+		display: flex;
+		flex-direction: column;
+		gap: 7px;
+		min-width: 0;
+	}
+}
+
+.pes-mega-menu__editorial-title {
+	@include type.desktop-up {
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 1;
+		line-clamp: 1;
+		overflow: hidden;
+		margin: 0;
+		font-family: var(--pes-font-sans);
+		font-size: 14px;
+		font-weight: 400;
+		line-height: 1.6;
+		color: var(--pes-text);
+	}
+
+	&--unresolved {
+		color: var(--pes-text);
+	}
+}
+
+.pes-mega-menu__editorial-author {
+	@include type.desktop-up {
+		margin: 0;
+		font-family: var(--pes-font-sans);
+		font-size: 14px;
+		font-weight: 400;
+		line-height: 1.6;
+		color: #474747;
+	}
+}
+
+.pes-mega-menu__editorial-footer {
+	@include type.desktop-up {
+		border: 0;
+		padding: 0;
+	}
+}
+
+.pes-mega-menu__editorial-footer .pes-mega-menu__cta {
+	--cta-lh: 1.4;
+	font-family: var(--pes-font-sans);
+	font-size: 14px;
+	font-weight: 600;
+	letter-spacing: 0.05em;
+	// explicit so the --unresolved variant's `font: inherit` doesn't reset it
+	line-height: var(--cta-lh);
+	text-transform: uppercase;
+	color: var(--pes-text);
+}
+
+// ============================================================================
+// CTA unresolved state (shared across sections)
+// ============================================================================
+
+.pes-mega-menu__cta--unresolved {
+	display: inline-flex;
+	font: inherit;
+	color: var(--pes-text);
+	opacity: 1;
+	cursor: default;
+}

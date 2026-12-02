@@ -1,0 +1,49 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "portfolio/curated-content",
+	"title": "Curated Content",
+	"category": "widgets",
+	"icon": "book",
+	"description": "Editor-configurable editorial content module.",
+	"textdomain": "wordpress-engineering-samples",
+	"editorScript": "pes-curated-content-editor",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": "Featured Stories"
+		},
+		"category": {
+			"type": "number",
+			"default": 0
+		},
+		"contentSource": {
+			"type": "string",
+			"default": "category"
+		},
+		"tag": {
+			"type": "number",
+			"default": 0
+		},
+		"manualPosts": {
+			"type": "array",
+			"default": []
+		},
+		"numberOfPosts": {
+			"type": "number",
+			"default": 6
+		},
+		"exploreAllLabel": {
+			"type": "string",
+			"default": "Explore All"
+		},
+		"exploreAllUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"layout": {
+			"type": "string",
+			"default": "two-column-list"
+		}
+	}
+}

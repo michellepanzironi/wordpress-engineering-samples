@@ -1,0 +1,58 @@
+{
+    "key": "group_pes_homepage_hero_block",
+    "title": "Block: Homepage Hero / Slideshow",
+    "fields": [
+        {
+            "key": "field_pes_homepage_hero_articles",
+            "label": "Hero Articles",
+            "name": "homepage_hero_articles",
+            "aria-label": "",
+            "type": "relationship",
+            "instructions": "Recommended: select up to 5 hero stories.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "post_type": [
+                "post"
+            ],
+            "post_status": [
+                "publish"
+            ],
+            "taxonomy": "",
+            "filters": [
+                "search",
+                "taxonomy"
+            ],
+            "return_format": "id",
+            "min": "",
+            "max": "",
+            "elements": [
+                "featured_image"
+            ],
+            "bidirectional": 0,
+            "bidirectional_target": []
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "acf/homepage-hero"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0
+}

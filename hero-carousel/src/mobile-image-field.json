@@ -1,0 +1,50 @@
+{
+    "key": "group_pes_mobile_portrait_image",
+    "title": "Mobile Portrait Image",
+    "fields": [
+        {
+            "key": "field_pes_mobile_portrait_image",
+            "label": "Mobile Portrait Image",
+            "name": "mobile_portrait_image",
+            "aria-label": "",
+            "type": "image",
+            "instructions": "Used for the homepage hero carousel on mobile. Recommended size: 750 × 906 px.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": "",
+            "mime_types": "jpg, jpeg, png, webp"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "post"
+            }
+        ]
+    ],
+    "menu_order": 1,
+    "position": "side",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Optional vertical image for the mobile homepage hero carousel.",
+    "show_in_rest": 0,
+    "modified": 1731500000
+}

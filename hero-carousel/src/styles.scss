@@ -1,0 +1,399 @@
+@use '../mixins/typography' as type;
+
+$pes-hero-breakpoint: 865px;
+
+@mixin hero-desktop-up {
+  @media (min-width: ($pes-hero-breakpoint + 1px)) {
+    @content;
+  }
+}
+
+@mixin hero-mobile-down {
+  @media (max-width: $pes-hero-breakpoint) {
+    @content;
+  }
+}
+
+// Full-bleed homepage hero slideshow. All .pes-hero__item slides render
+// simultaneously (server-side, first slide active for LCP); .pes-hero__track
+// is the clipped viewport and .pes-hero__items is the horizontal track that
+// js/src/modules/hero-slider.js moves via transform: translateX().
+.pes-hero {
+  position: relative;
+  width: 100%;
+  background: var(--pes-surface);
+}
+
+.pes-hero--empty {
+  padding: 32px;
+  color: var(--pes-text);
+  border: 1px dashed rgba(41, 38, 36, 0.35);
+}
+
+.pes-hero__track {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.pes-hero__items {
+  position: relative;
+  display: flex;
+  width: 100%;
+  will-change: transform;
+  transition: transform 0.6s ease;
+  // Browser keeps vertical scrolling; horizontal gestures go to hero-slider.js.
+  touch-action: pan-y;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+
+  &.is-dragging {
+    user-select: none;
+  }
+}
+
+.pes-hero__item {
+  position: relative;
+  flex: 0 0 100%;
+  min-width: 100%;
+}
+
+.pes-hero__media {
+  position: relative;
+  display: block;
+  // Mobile portrait frame matches ACF Mobile Portrait Image (750 × 906). Using
+  // aspect-ratio (not a fixed 453px) keeps the crop correct on every phone width;
+  // dots below use the same ratio so spacing stays stable.
+  aspect-ratio: 750 / 906;
+  height: auto;
+  overflow: hidden;
+  border-radius: 0;
+  background-color: var(--pes-image-placeholder);
+
+  // Desktop height follows the viewport (72svh), never shorter than 460px. svh ignores
+  // collapsible browser toolbars so tablets don't resize the hero as the UI shows/hides.
+  @include hero-desktop-up {
+    aspect-ratio: auto;
+    height: max(72svh, 460px);
+  }
+}
+
+.pes-hero__media picture {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pes-hero__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  // Bias up so faces/subjects aren't cropped under the sticky header band above.
+  object-position: center top;
+
+  @include hero-desktop-up {
+    // Fixed 1080px source height, but never shorter than the (viewport-based) media box;
+    // the box is centered vertically in the hero and the image is centered inside it.
+    top: 50%;
+    bottom: auto;
+    height: max(1080px, 100%);
+    transform: translateY(-50%);
+    object-position: center center;
+  }
+}
+
+.pes-hero__scrim {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+}
+
+.pes-hero__content {
+  position: relative;
+  z-index: 1;
+  min-height: 206px;
+
+  // Pull the content section upward so the torn edge overlaps the image.
+  margin-top: -6px;
+  padding: 28px 20px 68px;
+  color: var(--pes-text);
+  background: var(--color-snow);
+  align-content: center;
+  text-align: center;
+
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: -10px;
+    left: 50%;
+    width: calc(100% + 38px);
+    height: 35px;
+    transform: translateX(-50%);
+    background:
+      url('../../images/mobile-frayed-edge-rectangle-2281.svg')
+      top center / 100% auto no-repeat;
+    pointer-events: none;
+  }
+
+  @include hero-desktop-up {
+    position: absolute;
+    left: 41px;
+    bottom: 43px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: min(90%, 532px);
+    // Height follows the title: padding + content, between 134px and the room above the card.
+    min-height: 134px;
+    max-height: calc(100% - 43px - 24px);
+    margin-top: 0;
+    // Paper edge: 9-slice so the torn fringe keeps its scale at any height. The fringe in
+    // the SVG is ~11px (10.7 displacement scale around the rect), sliced at 12 and drawn as a
+    // 12px transparent border; padding is reduced by that border so text sits
+    // 26px (top/bottom) and 32px (left/right) in from the card's outer edge.
+    padding: 14px 20px;
+    border: 12px solid transparent;
+    background: none;
+    border-image: url('../../images/desktop-frayed-edge-rectangle-2281.svg') 12 fill / 12px / 0 round;
+    // Mobile centers the paper-edge panel text; desktop titles read left-aligned.
+    text-align: left;
+    box-shadow: none;
+
+    &::before {
+      content: none;
+    }
+  }
+}
+
+.pes-hero__content .pes-article-chip {
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: none;
+    }
+}
+
+.pes-hero__title {
+  position: relative;
+  margin: 0;
+  font-weight: var(--h3-font-weight);
+  @include type.font-scale(30px, 1.2, var(--mobile-h3-letter-spacing));
+
+  @include hero-desktop-up {
+    @include type.font-scale(var(--h3-font-size), var(--h3-line-height), var(--h3-letter-spacing));
+
+    // Auto-fit steps applied by js/src/modules/hero-title-fit.js.
+    &.is-long {
+      font-size: 29px;
+    }
+
+    &.is-very-long {
+      font-size: 25px;
+    }
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+.pes-hero__dots {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transform: translateX(-50%);
+
+  @include hero-desktop-up {
+    left: auto;
+    right: 37px;
+    bottom: 31px;
+    transform: none;
+  }
+}
+
+// Mobile, default (paper-edge) style: the pagination dots sit between the image and the
+// title, and every slide's text area matches the tallest slide so shorter titles are centered
+// vertically in it instead of top-aligned. The Gradient style overlays its content on the image
+// and keeps the dots at the bottom.
+@include hero-mobile-down {
+  .pes-hero:not(.pes-hero--gradient) {
+    .pes-hero__item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pes-hero__content {
+      display: flex;
+      flex: 1 1 auto;
+      flex-direction: column;
+      justify-content: center;
+      // Top padding clears the dots row (20px below the image + 12px dots + 16px gap, less the 6px overlap).
+      padding: 54px 20px 40px;
+    }
+
+    .pes-hero__dots {
+      // Match .pes-hero__media portrait height (full-bleed width × 906/750) + 20px gap.
+      top: calc(100vw * 906 / 750 + 20px);
+      bottom: auto;
+    }
+  }
+}
+
+.pes-hero__dot {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #d6d6d6;
+  opacity: 1;
+  cursor: pointer;
+  appearance: none;
+
+  // Invisible 44px-tall hit area; spans half the 10px gap each side so neighbours never overlap.
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -5px;
+    right: -5px;
+    height: 44px;
+    transform: translateY(-50%);
+  }
+
+  &:first-child::before {
+    left: -16px;
+  }
+
+  &:last-child::before {
+    right: -16px;
+  }
+}
+
+.pes-hero__dot--active {
+  opacity: 1;
+  background: var(--color-events);
+}
+
+.pes-hero__autoplay {
+  position: absolute;
+  z-index: 2;
+  top: 16px;
+  right: 16px;
+  padding: 8px 12px;
+  border: 0;
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.pes-hero__live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// Alternate "Gradient" style (Homepage Options > Slider Style). Figma node 20:9422.
+// Replaces the paper-edge panel with a bottom gradient and overlaid content.
+.pes-hero--gradient {
+  .pes-hero__content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 0;
+    margin: 0;
+    color: var(--pes-surface);
+    background: none;
+    aspect-ratio: auto;
+
+    &::before {
+      content: none;
+    }
+  }
+
+  .pes-hero__meta {
+    margin: 0;
+    font-weight: var(--eyebrow-2-font-weight);
+    @include type.font-scale(var(--mobile-eyebrow-2-font-size), var(--eyebrow-2-line-height), var(--mobile-eyebrow-2-letter-spacing));
+
+    @include hero-desktop-up {
+      @include type.font-scale(var(--eyebrow-2-font-size), var(--eyebrow-2-line-height), var(--eyebrow-2-letter-spacing));
+    }
+  }
+
+  // Mobile has no Figma: overlay the existing mobile content on the image
+  // (sharing one grid cell so the slide grows if a title runs long).
+  @include hero-mobile-down {
+    .pes-hero__item {
+      display: grid;
+    }
+
+    .pes-hero__media,
+    .pes-hero__content {
+      grid-area: 1 / 1;
+    }
+
+    .pes-hero__media {
+      height: auto;
+      min-height: 0;
+      aspect-ratio: 750 / 906;
+    }
+
+    .pes-hero__scrim {
+      background: linear-gradient(180deg, rgba(115, 115, 115, 0) 0%, rgba(0, 0, 0, 0.6) 45%, #000 100%);
+    }
+
+    .pes-hero__content {
+      align-self: end;
+      align-items: center;
+      min-width: 0;
+    }
+  }
+
+  @include hero-desktop-up {
+    .pes-hero__scrim {
+      top: auto;
+      height: 456px;
+      background: linear-gradient(180deg, rgba(115, 115, 115, 0) 0%, #000 100%);
+    }
+
+    .pes-hero__content {
+      left: 29px;
+      bottom: 35.7px;
+      justify-content: flex-start;
+      align-items: flex-start;
+      width: min(713px, calc(100% - 58px));
+      padding: 0;
+      text-align: left;
+    }
+  }
+}
